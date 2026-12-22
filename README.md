@@ -1,10 +1,5 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-icon-dark.png">
-  <img src="docs/images/app-icon-light.png" width="96" alt="ไอคอนแอป">
-</picture>
-
 # AI Status Bar
 
 **ดูโควตา AI เขียนโค้ดที่เหลือ ได้จากแถบเมนูของ Mac**
