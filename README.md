@@ -9,9 +9,7 @@
 
 ดัดแปลงจาก [AI Usage](https://github.com/burakgon/ai-usage-menubar) โดย [Burak Gon](https://github.com/burakgon)
 
-<img src="docs/images/ui.png" width="820" alt="แผงของแอปใต้แถบเมนู แสดงโควตาของ Claude Code, Codex และ Cursor ตัวละหนึ่งบรรทัด พร้อมแถบ เปอร์เซ็นต์ที่เหลือ และเวลารีเซ็ต">
-
-<sub>ภาพ UI ของแอป ตัวเลขเป็นข้อมูลตัวอย่าง</sub>
+<img src="docs/images/ui.png" width="418" alt="แผงของแอป แสดงโควตาของ Claude Code, Codex และ Antigravity ตัวละหนึ่งบรรทัด พร้อมแถบ เปอร์เซ็นต์ที่เหลือ และเวลารีเซ็ต">
 
 </div>
 
@@ -31,7 +29,7 @@
 เลือกได้ว่าจะแสดงเครื่องมือไหน และโควตาไหนบ้าง
 
 <div align="center">
-<img src="docs/images/menubar.png" width="820" alt="ตัวอย่างแถบเมนูสี่แบบ: โควตาเดียว หลายโควตา หลายเครื่องมือ และจำนวนสิทธิ์รีเซ็ตที่เก็บไว้">
+<img src="docs/images/menubar.png" width="350" alt="แถบเมนูแสดง Claude Code 96%, Codex 98% และ Antigravity 60%">
 </div>
 
 ## ติดตั้ง
