@@ -9,6 +9,10 @@
 
 ดัดแปลงจาก [AI Usage](https://github.com/burakgon/ai-usage-menubar) โดย [Burak Gon](https://github.com/burakgon)
 
+<img src="docs/images/ui.png" width="820" alt="แผงของแอปใต้แถบเมนู แสดงโควตาของ Claude Code, Codex และ Cursor ตัวละหนึ่งบรรทัด พร้อมแถบ เปอร์เซ็นต์ที่เหลือ และเวลารีเซ็ต">
+
+<sub>ภาพ UI ของแอป ตัวเลขเป็นข้อมูลตัวอย่าง</sub>
+
 </div>
 
 ---
@@ -21,6 +25,14 @@
 - ใช้การล็อกอินที่มีอยู่ในเครื่อง ไม่ต้องสมัครบัญชีเพิ่ม
 
 **รองรับ:** Claude Code · Codex · Cursor · Antigravity · GitHub Copilot · Devin · Grok · Kiro · Z.ai · Command Code · Token Harbor
+
+## แถบเมนู
+
+เลือกได้ว่าจะแสดงเครื่องมือไหน และโควตาไหนบ้าง
+
+<div align="center">
+<img src="docs/images/menubar.png" width="820" alt="ตัวอย่างแถบเมนูสี่แบบ: โควตาเดียว หลายโควตา หลายเครื่องมือ และจำนวนสิทธิ์รีเซ็ตที่เก็บไว้">
+</div>
 
 ## ติดตั้ง
 
