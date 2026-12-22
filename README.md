@@ -34,7 +34,20 @@
 
 ## ติดตั้ง
 
-ต้องมี macOS 26 และ Xcode 27 ขึ้นไป
+ใช้ได้กับ macOS 26 ขึ้นไป ทั้ง Apple silicon และ Intel
+
+1. ดาวน์โหลด [AI-Status-Bar.dmg](https://github.com/equalignorecase/ai-status-bar/releases/latest/download/AI-Status-Bar.dmg)
+2. เปิดไฟล์ แล้วลาก **AI Status Bar** ไปที่ Applications
+3. เปิดแอป ไอคอนจะอยู่บนแถบเมนู ไม่ได้อยู่ใน Dock
+
+> [!IMPORTANT]
+> แอปยังไม่ได้รับรองโดย Apple ครั้งแรก macOS จะไม่ยอมให้เปิด ให้กด **Done**
+> แล้วไปที่ **System Settings → Privacy & Security** เลื่อนลงมากด **Open Anyway**
+
+<details>
+<summary>หรือ build เองจากซอร์ส</summary>
+
+ต้องมี Xcode 27 ขึ้นไป แอปจะอยู่ที่ `~/Applications/AI Status Bar.app`
 
 ```bash
 git clone https://github.com/equalignorecase/ai-status-bar.git
@@ -42,7 +55,9 @@ cd ai-status-bar
 ./scripts/install.sh
 ```
 
-แอปจะอยู่ที่ `~/Applications/AI Status Bar.app`
+สร้างไฟล์ DMG ด้วย `./scripts/package_dmg.sh`
+
+</details>
 
 ## เครดิต
 
