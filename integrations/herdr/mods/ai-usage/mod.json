@@ -1,6 +1,6 @@
 {
   "place": "none",
-  "title": "AI Usage",
+  "title": "AI Status Bar",
   "overlay": { "kind": "dialog", "width": 560 },
   "palette": [
     {

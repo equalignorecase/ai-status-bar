@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping make AI Usage better.
+Thanks for helping make AI Status Bar better.
 
 ## Before you start
 
@@ -24,12 +24,12 @@ Requirements:
 - macOS 26 or newer
 - Xcode 27 or newer
 
-Run the app from the `AIUsage` scheme. Before opening a pull request, run:
+Run the app from the `AIStatusBar` scheme. Before opening a pull request, run:
 
 ```bash
 xcodebuild test \
-  -project AIUsage.xcodeproj \
-  -scheme AIUsage \
+  -project AIStatusBar.xcodeproj \
+  -scheme AIStatusBar \
   -destination 'platform=macOS'
 ```
 

@@ -1,13 +1,13 @@
-// AI Usage in Herdr: your coding tools' limits, read from the file the
-// AI Usage menu bar app shares. Nothing here signs in or calls a provider:
-// AI Usage already does, and two apps refreshing one sign-in would race.
+// AI Status Bar in Herdr: your coding tools' limits, read from the file the
+// AI Status Bar menu bar app shares. Nothing here signs in or calls a provider:
+// AI Status Bar already does, and two apps refreshing one sign-in would race.
 //
 // In a layout block with props { part: "sidebar" } it's a sidebar section
 // like Spaces and Agents. Opened from the palette ("AI usage") or a click on
 // that section, it's a dialog with every limit.
 //
 // It shows the computer the selected space runs on: this one, or another
-// machine where AI Usage (or its Plasma widget on Linux) shares its file.
+// machine where AI Status Bar (or its Plasma widget on Linux) shares its file.
 
 import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
@@ -27,7 +27,7 @@ const UNREACHABLE = { state: "away", why: "unreachable" };
 // Below this the sidebar is a rail, as Spaces and Agents treat it.
 const EXPANDED = 160;
 
-export default class AIUsage extends View {
+export default class AIStatusBar extends View {
   init(_props, cx) {
     // Layout blocks and overlays hand their props through props(), as the
     // shipped sidebar reads them.
@@ -100,7 +100,7 @@ export default class AIUsage extends View {
   }
 
   // Waits on the file's own folder, which holds nothing else. Until that
-  // folder exists, waits on AI Usage's folder above it (watches reach into
+  // folder exists, waits on AI Status Bar's folder above it (watches reach into
   // subfolders on macOS), so turning sharing on shows here at once. With
   // neither folder there, the minute timer looks for the file.
   follow(cx) {
@@ -149,7 +149,7 @@ export default class AIUsage extends View {
   }
 
   /** The percent's color: plain while there's room, the bar's amber or red
-   *  once the limit runs low, as AI Usage colors it. */
+   *  once the limit runs low, as AI Status Bar colors it. */
   number(t, limit) {
     return low(limit.usedPercent) ? fill(t, limit.usedPercent) : t.foreground;
   }
@@ -309,10 +309,10 @@ export default class AIUsage extends View {
   sidebarNotice(t, state) {
     const where = this.machine;
     const text = state === "away" ? awayText(where, this.result.why)
-      : state === "missing" && where ? `Turn on Share with other apps in AI Usage on ${where} to see its limits here.`
+      : state === "missing" && where ? `Turn on Share with other apps in AI Status Bar on ${where} to see its limits here.`
       : state === "missing" ? `Turn on Share with other apps in ${appName(this.platform)} to see your limits here.`
-      : state === "newer" ? "AI Usage writes a newer format. Update this mod."
-      : state === "invalid" ? "AI Usage's file couldn't be read."
+      : state === "newer" ? "AI Status Bar writes a newer format. Update this mod."
+      : state === "invalid" ? "AI Status Bar's file couldn't be read."
       : "";
     return div()
       .id("ai-usage-notice")
@@ -326,7 +326,7 @@ export default class AIUsage extends View {
       .child(text);
   }
 
-  // The dialog: every limit of every tool, two to a line, drawn as AI Usage's
+  // The dialog: every limit of every tool, two to a line, drawn as AI Status Bar's
   // own dashboard draws them.
 
   renderDialog(t) {
@@ -345,15 +345,15 @@ export default class AIUsage extends View {
   }
 
   header(t, state, doc, stale) {
-    let detail = "Reading AI Usage's file…";
+    let detail = "Reading AI Status Bar's file…";
     if (state === "ok") {
       detail = stale
-        ? `Last updated ${ago(doc.generatedAt, this.now)}. Open AI Usage to update it.`
+        ? `Last updated ${ago(doc.generatedAt, this.now)}. Open AI Status Bar to update it.`
         : `Updated ${ago(doc.lastRefreshAt ?? doc.generatedAt, this.now)}`;
     } else if (state === "away") {
       detail = awayText(this.machine, this.result.why);
     } else if (state !== "loading") {
-      detail = this.machine === null ? "From the AI Usage menu bar app" : "From AI Usage";
+      detail = this.machine === null ? "From the AI Status Bar menu bar app" : "From AI Status Bar";
     }
     if (this.machine !== null && state !== "away") detail = `${this.machine} · ${detail}`;
     return h_flex()
@@ -363,7 +363,7 @@ export default class AIUsage extends View {
       .gap(8)
       .child(
         v_flex().flex_1().min_w(0).gap(3)
-          .child(div().text_size(15).font_semibold().child("AI Usage"))
+          .child(div().text_size(15).font_semibold().child("AI Status Bar"))
           .child(div().text_size(12).truncate().text_color(stale ? t.working : t.dim).child(detail)),
       )
       .child(
@@ -384,7 +384,7 @@ export default class AIUsage extends View {
 
   providers(t, doc, stale) {
     if (doc.providers.length === 0) {
-      return div().px(22).pb(16).text_color(t.muted).child("AI Usage isn't tracking an installed tool. Choose them in AI Usage › Settings.");
+      return div().px(22).pb(16).text_color(t.muted).child("AI Status Bar isn't tracking an installed tool. Choose them in AI Status Bar › Settings.");
     }
     return v_flex()
       .id("ai-usage-list")
@@ -450,11 +450,11 @@ export default class AIUsage extends View {
     const body = v_flex().px(22).pt(2).pb(18).gap(12);
     if (state === "loading") return body.child(div().text_color(t.dim).child("Loading…"));
     if (state === "newer") {
-      return body.child(div().child(`AI Usage writes a newer format (schema ${schema}). Update this mod to read it.`))
+      return body.child(div().child(`AI Status Bar writes a newer format (schema ${schema}). Update this mod to read it.`))
         .child(h_flex().child(this.button(t, "ai-usage-guide", "How it works", GUIDE_URL, false)));
     }
     if (state === "invalid") {
-      return body.child(div().child(`AI Usage's file couldn't be read. ${reason}`))
+      return body.child(div().child(`AI Status Bar's file couldn't be read. ${reason}`))
         .child(h_flex().child(this.button(t, "ai-usage-guide", "How it works", GUIDE_URL, false)));
     }
     if (state === "away") {
@@ -462,20 +462,20 @@ export default class AIUsage extends View {
     }
     if (this.machine !== null) {
       return body
-        .child(div().child(`AI Usage on ${this.machine} isn't sharing its readings yet.`))
-        .child(this.step(t, "1", "Get AI Usage there: the menu bar app 0.6 or later on a Mac, or the Plasma widget 2.2 or later on Linux."))
+        .child(div().child(`AI Status Bar on ${this.machine} isn't sharing its readings yet.`))
+        .child(this.step(t, "1", "Get AI Status Bar there: the menu bar app 0.6 or later on a Mac, or the Plasma widget 2.2 or later on Linux."))
         .child(this.step(t, "2", "In its settings, turn on Share with other apps."))
         .child(div().text_color(t.dim).child("Its limits show up here right after. No sign-in token leaves that computer."))
         .child(h_flex().gap(8).pt(2).child(this.button(t, "ai-usage-guide", "How it works", GUIDE_URL, true)));
     }
     const mac = this.platform === "macos";
     return body
-      .child(div().child("AI Usage isn't sharing its readings yet."))
-      .child(this.step(t, "1", mac ? "Get AI Usage 0.6 or later, the macOS menu bar app." : "Get the AI Usage Plasma widget 2.2 or later."))
-      .child(this.step(t, "2", mac ? "In AI Usage › Settings, turn on Share with other apps." : "In the widget's settings, turn on Share with other apps."))
-      .child(div().text_color(t.dim).child("Your limits show up here right after. No sign-in token leaves AI Usage."))
+      .child(div().child("AI Status Bar isn't sharing its readings yet."))
+      .child(this.step(t, "1", mac ? "Get AI Status Bar 0.6 or later, the macOS menu bar app." : "Get the AI Usage Plasma widget 2.2 or later."))
+      .child(this.step(t, "2", mac ? "In AI Status Bar › Settings, turn on Share with other apps." : "In the widget's settings, turn on Share with other apps."))
+      .child(div().text_color(t.dim).child("Your limits show up here right after. No sign-in token leaves AI Status Bar."))
       .child(h_flex().gap(8).pt(2)
-        .child(this.button(t, "ai-usage-download", "Get AI Usage", mac ? DOWNLOAD_URL : LINUX_DOWNLOAD_URL, true))
+        .child(this.button(t, "ai-usage-download", "Get AI Status Bar", mac ? DOWNLOAD_URL : LINUX_DOWNLOAD_URL, true))
         .child(this.button(t, "ai-usage-guide", "How it works", GUIDE_URL, false)));
   }
 

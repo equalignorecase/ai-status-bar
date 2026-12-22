@@ -8,20 +8,20 @@ adaptive
 
 <!--
 Impeccable 4.0.2 has no macOS platform token. `adaptive` is used only to route
-future work through native guidance instead of web guidance. AI Usage is a
+future work through native guidance instead of web guidance. AI Status Bar is a
 native macOS-only product; this is not a cross-platform commitment.
 -->
 
 ## Users
 
-AI Usage is for macOS developers who use Claude Code, Codex, or another
+AI Status Bar is for macOS developers who use Claude Code, Codex, or another
 supported coding agent locally and want to check their remaining session or
 weekly allowance without opening a CLI, visiting a provider dashboard, or
 leaving their current coding workflow.
 
 ## Product Purpose
 
-AI Usage keeps the limits that affect an active coding session visible at a
+AI Status Bar keeps the limits that affect an active coding session visible at a
 glance from the macOS menu bar. It should make an accurate answer available in
 one click, then get out of the user's way. Success means the user can understand
 their current allowance and reset timing immediately while the app remains
@@ -29,10 +29,10 @@ stable and nearly idle in the background.
 
 ## Positioning
 
-AI Usage is a focused native utility, not an analytics dashboard. It reuses the
+AI Status Bar is a focused native utility, not an analytics dashboard. It reuses the
 local sign-ins already created by the supported tools and requests quota data
 directly from each provider's first-party endpoint. It
-requires no AI Usage account, API key, local server, telemetry, usage-history
+requires no AI Status Bar account, API key, local server, telemetry, usage-history
 database, or background transcript scanning.
 
 ## Operating Context
@@ -47,14 +47,12 @@ database, or background transcript scanning.
 - Users can choose the provider, primary quota period, and whether percentages
   mean Left or Used. Left is the default.
 - Launch at Login is enabled by default and remains user-controllable.
-- Signed over-the-air updates are delivered through Sparkle, with a manual
-  update action available in the panel.
 
 ## Capabilities and Constraints
 
 - Supported providers are Claude Code, Codex, Cursor, Antigravity, GitHub
   Copilot, Devin, Grok, Kiro, Z.ai, Command Code, and Token Harbor. A provider
-  is added only when AI Usage can reuse a sign-in or key another local tool
+  is added only when AI Status Bar can reuse a sign-in or key another local tool
   already holds.
 - Claude Code surfaces session, weekly, Sonnet, and Fable quota windows.
 - Codex surfaces session, weekly, Spark, and Spark Weekly quota windows.
@@ -65,7 +63,7 @@ database, or background transcript scanning.
   with an hourglass in the panel and the menu bar. The estimate comes from
   the current reading alone; no usage history is kept. Windows of a day or
   longer have no estimate: their pace depends on when the user works, which
-  AI Usage does not know and does not ask.
+  AI Status Bar does not know and does not ask.
 - Automatic menu-bar selection compares the selected primary period across
   available providers. A pinned provider may fall back to its other primary
   period when the selected one is absent, but never to a Spark-specific quota.
@@ -75,11 +73,11 @@ database, or background transcript scanning.
 - Credentials are discovered locally and used only with the corresponding
   first-party provider. Secrets must never be printed, logged, or sent to any
   other service.
-- AI Usage creates no usage cache or history of its own. Provider credential
+- AI Status Bar creates no usage cache or history of its own. Provider credential
   rotations may be written back to the existing local credential store when
   required to keep the user's CLI session valid.
 - One opt-in exception: with Share with other apps on, the latest reading is
-  written to `~/Library/Application Support/AI Usage/Shared/usage.json`
+  written to `~/Library/Application Support/AI Status Bar/Shared/usage.json`
   (`0600`, no secrets) for other apps on the Mac, and removed when sharing is
   turned off or the app quits. Its format is a public contract, documented in
   `docs/sharing.md`.
@@ -93,7 +91,7 @@ database, or background transcript scanning.
 
 ## Brand Commitments
 
-- The product name is **AI Usage**.
+- The product name is **AI Status Bar**.
 - The interface must feel native to contemporary macOS and preserve its clean,
   compact Liquid Glass identity in light and dark appearances.
 - Claude Code and Codex use recognizable monochrome provider marks in the menu
@@ -106,19 +104,16 @@ database, or background transcript scanning.
 
 - Product positioning, installation, behavior, and privacy claims:
   `README.md`
-- Current product images, rendered from the real views with made-up data by
-  `scripts/render_readme_images.sh`: `docs/images/hero-dark.png`,
-  `docs/images/hero-light.png`, and the other README images beside them
+- Current product images, captured from the app: `docs/images/ui.png` and
+  `docs/images/menubar.png`
 - App and provider identity assets:
-  `AIUsage/Assets.xcassets/`
+  `AIStatusBar/Assets.xcassets/`
 - Researched provider behavior and limitations:
   `docs/provider-contracts.md`
 - Native implementation:
-  `AIUsage/AIUsageApp.swift`, `AIUsage/Views/`, and `AIUsage/Providers/`
+  `AIStatusBar/AIStatusBarApp.swift`, `AIStatusBar/Views/`, and `AIStatusBar/Providers/`
 - Automated behavior, visual sizing, theme, provider-state, and accessibility
-  coverage: `AIUsageTests/`
-- Release and OTA process: `docs/releasing.md`, `docs/releases/`, and
-  `appcast.xml`
+  coverage: `AIStatusBarTests/`
 
 No customer testimonials, usage benchmarks, pricing, enterprise claims, or
 third-party endorsements are established. Future product work must not invent

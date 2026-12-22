@@ -1,6 +1,6 @@
 # Provider contracts
 
-This document records the narrow external contract used by AI Usage. It is
+This document records the narrow external contract used by AI Status Bar. It is
 intentionally limited to quota windows that can be fetched from credentials
 the supported tools already store locally.
 
@@ -70,7 +70,7 @@ never expires, and expired grants are not counted. `extra_usage` reports
 `used_credits` and `monthly_limit` in minor units of `currency` with
 `decimal_places` digits, defaulting to US cents.
 
-AI Usage never renews Claude's login. Renewing rotates the refresh token, which
+AI Status Bar never renews Claude's login. Renewing rotates the refresh token, which
 retires the one Claude Code holds and logs Claude Code out, so the login is
 left to Claude Code. Past `expiresAt` (epoch milliseconds) the token is not
 sent, and a usage `401` or `403` turns the login down: the card keeps its last
@@ -181,7 +181,7 @@ Cursor, Antigravity, and Grok refresh expiring access tokens using the refresh
 credential already stored by the corresponding tool. Kiro does the same, but
 only with the client registration Kiro itself stored. Refreshed tokens are
 persisted only where necessary; Antigravity's derived access token is cached
-privately by AI Usage and bound to a hash of the current refresh credential,
+privately by AI Status Bar and bound to a hash of the current refresh credential,
 and an access token renewed from the Cursor CLI's login is kept in memory
 only, for as long as that refresh token is the stored one.
 
@@ -200,7 +200,7 @@ The editor keeps its login in `cursorAuth/accessToken` and
 `~/Library/Application Support/Cursor/User/globalStorage/state.vscdb`. Cursor
 3.27 and later seal both values: `cursor-safe-storage:v1:` followed by
 ciphertext from Electron's safe storage, whose key is the `Cursor Safe Storage`
-Keychain item that only trusts Cursor. AI Usage does not open that item or
+Keychain item that only trusts Cursor. AI Status Bar does not open that item or
 decrypt the values. A sealed login is recognized by its prefix, is never used
 as a token or sent in a request, and nothing is written back beside it.
 
@@ -208,7 +208,7 @@ The Cursor CLI keeps its own login in the `cursor-access-token` and
 `cursor-refresh-token` Keychain items after `agent login`. It is used when the
 editor's login is sealed or absent and, as before, when the editor is signed
 in to a free account and the CLI to a different one. Those items are only
-read: when the CLI's access token has expired, AI Usage renews one with the
+read: when the CLI's access token has expired, AI Status Bar renews one with the
 CLI's refresh token and keeps it in memory. Cursor's answer carries no new
 refresh token, so there is nothing to write back.
 With a sealed editor login and no CLI login, the card asks for `agent login`.
@@ -226,7 +226,7 @@ secrets are never sent in a refresh. When no token file exists, `KIRO_API_KEY`
 is read through `LoginShellEnvironment` and used directly as the bearer token.
 Kiro documents that variable, and that it may be unset to sign out, in the
 CLI's bundled `features/api-key-authentication` guide (`kiro-cli login --help`,
-`kiro-cli logout`). AI Usage never asks for credentials.
+`kiro-cli logout`). AI Status Bar never asks for credentials.
 
 `GET https://q.<region>.amazonaws.com/getUsageLimits?origin=AI_EDITOR&resourceType=AGENTIC_REQUEST`
 returns a `usageBreakdownList`. A `CREDIT` entry with a `usageLimit` is
@@ -288,7 +288,7 @@ model even when the weekly quota is nearly gone.
 
 A `401` renews the Google token once. A `403` means Google does not share quota
 for this account (such as `PERMISSION_DENIED` #3501 on Starter accounts); it is
-not a sign-out, so the last reading stays visible while AI Usage asks a running
+not a sign-out, so the last reading stays visible while AI Status Bar asks a running
 Antigravity tool instead. That fallback finds the Antigravity app's
 `language_server` (by its `--ide_name` or `--app_data_dir` flag, or its app
 bundle path) or the `agy` CLI, reads only those processes' own listening ports
@@ -299,7 +299,7 @@ self-signed certificate is trusted only for `127.0.0.1`.
 
 When Cloud Code and loopback both fail (for example, when the Keychain login is
 absent or expired, or when Cloud Code denies quota while Antigravity is closed)
-and Cloud Code was not rate-limited, AI Usage falls back to
+and Cloud Code was not rate-limited, AI Status Bar falls back to
 `agy --log-file /dev/null usage --json` if `agy` 1.5.22 or later is installed
 (at `~/.local/bin/agy` or in `PATH`). Only reports with `status: "SUCCESS"`,
 `command.name: "usage"`, zero model turns, and at least one usable bucket are
@@ -309,7 +309,7 @@ report preserves the last reading when the Keychain login is absent.
 
 ### Z.ai
 
-AI Usage never asks for a Z.ai key. It reuses the first GLM Coding Plan key it
+AI Status Bar never asks for a Z.ai key. It reuses the first GLM Coding Plan key it
 finds: `ZAI_API_KEY`; Claude Code `settings.json` whose
 `env.ANTHROPIC_BASE_URL` points at `api.z.ai` or `open.bigmodel.cn`, with
 `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY`; or OpenCode's
@@ -338,7 +338,7 @@ asks for `cmd login` again.
 ### Token Harbor
 
 Token Harbor has no app to detect: it counts as installed while a key exists.
-AI Usage reuses `TOKENHARBOR_API_KEY`, the `key` that `tokenharbor connect`
+AI Status Bar reuses `TOKENHARBOR_API_KEY`, the `key` that `tokenharbor connect`
 saved in `~/.tokenharbor/config.json`, or the `ANTHROPIC_AUTH_TOKEN` of a Claude
 Code `settings.json` whose `ANTHROPIC_BASE_URL` points at `tokenharbor.ai`. The
 key is sent only to the documented allowance endpoint
@@ -349,14 +349,14 @@ asks to verify the account's email.
 
 OpenCode is intentionally not included: its current limits require scanning
 local usage databases and are machine-local estimates, which conflicts with
-AI Usage's no-background-log-scanning design. OpenRouter is also excluded
+AI Status Bar's no-background-log-scanning design. OpenRouter is also excluded
 because it requires users to add an API key instead of reusing a local agent
 login.
 
 ## Persistence and failure policy
 
 Rotated credentials are persisted only to the source from which they were
-loaded. Claude's login is never written: AI Usage only reads it. Codex compares
+loaded. Claude's login is never written: AI Status Bar only reads it. Codex compares
 the exact source before writing. This prevents an in-flight refresh from
 overwriting a new CLI login.
 

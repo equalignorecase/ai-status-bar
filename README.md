@@ -42,7 +42,7 @@ cd ai-status-bar
 ./scripts/install.sh
 ```
 
-แอปที่ติดตั้งจะใช้ชื่อ **AI Usage** ตามต้นฉบับ
+แอปจะอยู่ที่ `~/Applications/AI Status Bar.app`
 
 ## เครดิต
 
@@ -52,6 +52,6 @@ cd ai-status-bar
 | [OpenUsage](https://github.com/robinebers/openusage) | Robin Ebers | วิธีเชื่อมต่อผู้ให้บริการ |
 | [CodexBar](https://github.com/steipete/CodexBar) | Peter Steinberger | ไอคอน Claude และ Codex |
 
-เวอร์ชันนี้ไม่เป็นทางการ ดูรายละเอียดเพิ่มใน [NOTICE](NOTICE) และ [README ต้นฉบับ](README.en.md)
+เวอร์ชันนี้ไม่เป็นทางการ ดูรายละเอียดเพิ่มใน [NOTICE](NOTICE)
 
-เผยแพร่ภายใต้ [MIT License](LICENSE) · Copyright (c) 2026 Burak Gon
+เผยแพร่ภายใต้ [MIT License](LICENSE) · Copyright (c) 2026 Burak Gon, equalignorecase

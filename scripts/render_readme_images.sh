@@ -12,7 +12,7 @@
 # Scenes are saved as WebP, which needs cwebp (`brew install webp`).
 #
 # Usage: ./scripts/render_readme_images.sh [output-directory]
-# Set AIUSAGE_SHOWCASE_ONLY=hero-dark,hero-light to render only some scenes.
+# Set AISTATUSBAR_SHOWCASE_ONLY=hero-dark,hero-light to render only some scenes.
 set -euo pipefail
 
 if ! command -v cwebp >/dev/null; then
@@ -22,7 +22,7 @@ fi
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 output="${1:-$root/docs/images}"
-work="$(mktemp -d "${TMPDIR:-/tmp}/aiusage-showcase.XXXXXX")"
+work="$(mktemp -d "${TMPDIR:-/tmp}/aistatusbar-showcase.XXXXXX")"
 test_pid=""
 cleanup() {
     if [[ -n "$test_pid" ]]; then
@@ -34,13 +34,13 @@ trap cleanup EXIT
 
 /usr/bin/swiftc -O "$root/scripts/capture_windows.swift" -o "$work/capture_windows"
 
-TEST_RUNNER_AIUSAGE_SHOWCASE_DIR="$work" \
-TEST_RUNNER_AIUSAGE_SHOWCASE_ONLY="${AIUSAGE_SHOWCASE_ONLY:-}" \
+TEST_RUNNER_AISTATUSBAR_SHOWCASE_DIR="$work" \
+TEST_RUNNER_AISTATUSBAR_SHOWCASE_ONLY="${AISTATUSBAR_SHOWCASE_ONLY:-}" \
     xcodebuild test \
-    -project "$root/AIUsage.xcodeproj" \
-    -scheme AIUsage \
+    -project "$root/AIStatusBar.xcodeproj" \
+    -scheme AIStatusBar \
     -destination 'platform=macOS,arch=arm64' \
-    -only-testing:AIUsageTests/ReadmeShowcaseTests \
+    -only-testing:AIStatusBarTests/ReadmeShowcaseTests \
     -testLanguage en \
     -testRegion US \
     >"$work/xcodebuild.log" 2>&1 &

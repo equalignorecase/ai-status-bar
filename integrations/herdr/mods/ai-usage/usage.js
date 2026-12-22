@@ -1,16 +1,16 @@
-// Reads the file AI Usage (a macOS menu bar app) writes when its
+// Reads the file AI Status Bar (a macOS menu bar app) writes when its
 // "Share with other apps" setting is on, and turns it into text for the views.
 // The format is documented at
-// https://github.com/burakgon/ai-usage-menubar/blob/main/docs/sharing.md
+// https://github.com/equalignorecase/ai-status-bar/blob/main/docs/sharing.md
 
 export const SCHEMA = 1;
-export const DOWNLOAD_URL = "https://github.com/burakgon/ai-usage-menubar/releases/latest";
+export const DOWNLOAD_URL = "https://github.com/equalignorecase/ai-status-bar";
 export const LINUX_DOWNLOAD_URL = "https://github.com/burakgon/ai-usage-kde-widget/releases/latest";
-export const GUIDE_URL = "https://github.com/burakgon/ai-usage-menubar/blob/main/docs/sharing.md";
+export const GUIDE_URL = "https://github.com/equalignorecase/ai-status-bar/blob/main/docs/sharing.md";
 
 // Where each app keeps the file, under the home folder: the menu bar app on
 // macOS, the Plasma widget on Linux.
-const MAC_FILE = "Library/Application Support/AI Usage/Shared/usage.json";
+const MAC_FILE = "Library/Application Support/AI Status Bar/Shared/usage.json";
 const LINUX_FILE = ".local/state/ai-usage/usage.json";
 
 export function localFile(home, platform) {
@@ -26,7 +26,7 @@ done
 
 /** The app to get on a computer, by its system. */
 export function appName(platform) {
-  return platform === "macos" ? "AI Usage 0.6 or later" : "the AI Usage Plasma widget 2.2 or later";
+  return platform === "macos" ? "AI Status Bar 0.6 or later" : "the AI Usage Plasma widget 2.2 or later";
 }
 
 /** Why another computer can't be read: its state in `hc machine ls`. */
@@ -51,7 +51,7 @@ export function parse(text) {
   return { state: "ok", doc };
 }
 
-/** AI Usage rewrites the file after every refresh. Much older than two
+/** AI Status Bar rewrites the file after every refresh. Much older than two
  *  refresh intervals means it stopped: it quit, or the Mac slept. */
 export function isStale(doc, now) {
   const age = now - Date.parse(doc.generatedAt);
@@ -59,7 +59,7 @@ export function isStale(doc, now) {
   return !(age > -60_000 && age < 2 * interval + 60_000);
 }
 
-/** `1d 4h`, `4h 12m` or `12m`, as AI Usage writes them; null once passed. */
+/** `1d 4h`, `4h 12m` or `12m`, as AI Status Bar writes them; null once passed. */
 export function countdown(iso, now) {
   if (!iso) return null;
   const remaining = Math.floor((Date.parse(iso) - now) / 1000);
@@ -81,20 +81,20 @@ export function ago(iso, now) {
 }
 
 /** The bar's color: the theme's accent while there's room, amber and red as
- *  it runs low, at AI Usage's own thresholds. */
+ *  it runs low, at AI Status Bar's own thresholds. */
 export function fill(t, usedPercent) {
   if (usedPercent >= 85) return t.blocked;
   if (usedPercent >= 60) return t.working;
   return t.accent;
 }
 
-/** The percent AI Usage shows, "left" or "used", for the bar and its label. */
+/** The percent AI Status Bar shows, "left" or "used", for the bar and its label. */
 export function shown(limit, mode) {
   const value = mode === "used" ? limit.usedPercent : limit.leftPercent;
   return { fill: Math.min(Math.max(value, 0), 100), text: `${Math.round(value)}%` };
 }
 
-/** Running low: the percent takes the bar's amber or red too, as AI Usage
+/** Running low: the percent takes the bar's amber or red too, as AI Status Bar
  *  colors it, since a nearly empty bar has little to paint. */
 export function low(usedPercent) {
   return usedPercent >= 60;
@@ -112,7 +112,7 @@ export function ordered(provider) {
 }
 
 /** The limits a tool shows in the sidebar: its first two (session and week,
- *  where it has them), then any other the person put in AI Usage's menu bar. */
+ *  where it has them), then any other the person put in AI Status Bar's menu bar. */
 export function picked(provider) {
   const limits = ordered(provider);
   const chosen = new Set(limits.slice(0, 2));

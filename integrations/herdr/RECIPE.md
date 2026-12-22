@@ -1,4 +1,4 @@
-# AI Usage
+# AI Status Bar
 
 Your coding tools' limits in Herdr's sidebar, in a section under Spaces and
 Agents. Each tool gets its icon, name and plan. Under the name, each of its
@@ -8,16 +8,16 @@ percent left (or used). Click the section for a dialog with every limit.
 It follows the selected space. When that space runs on another computer
 connected to Herdr, the section shows that computer's limits, under its name.
 
-The numbers come from a file that AI Usage writes when its **Share with other
+The numbers come from a file that AI Status Bar writes when its **Share with other
 apps** setting is on:
-- [AI Usage](https://github.com/burakgon/ai-usage-menubar), a macOS menu bar
+- [AI Status Bar](https://github.com/equalignorecase/ai-status-bar), a macOS menu bar
   app, writes it on a Mac;
 - the [AI Usage Plasma widget](https://github.com/burakgon/ai-usage-kde-widget)
   writes it on Linux.
 
 The mod only reads that file: it never signs in or calls a provider.
 
-![AI Usage](preview.png)
+![AI Status Bar](preview.png)
 
 ## What you see
 
@@ -57,7 +57,7 @@ with seven limit lines fit, and more scroll. Text is 13px unless noted.
     - the percent ("66%"), right-aligned in 34px, 12px medium: `foreground`,
       or the bar's `working` or `blocked` from 60% used.
   - **Which limits:** the tool's first two (session then weekly, where it
-    has them), then any other limit the person put in AI Usage's menu bar
+    has them), then any other limit the person put in AI Status Bar's menu bar
     (`inMenuBar`). At most three.
   - **A tool with no reading:** instead of the plan, its tool line ends in
     "Sign in again", "Rate limited" or "Couldn't check" in 12px `blocked`.
@@ -67,16 +67,16 @@ with seven limit lines fit, and more scroll. Text is 13px unless noted.
     reading is stale.
 - **No reading to show:** under the heading, one 12px `dim` paragraph with
   an 18px line height and 8px side padding. Hovered, it turns `muted`.
-  - On this Mac: "Turn on Share with other apps in AI Usage 0.6 or later to
+  - On this Mac: "Turn on Share with other apps in AI Status Bar 0.6 or later to
     see your limits here."
   - On this computer under Linux: "Turn on Share with other apps in the AI
     Usage Plasma widget 2.2 or later to see your limits here."
-  - On another computer: "Turn on Share with other apps in AI Usage on
+  - On another computer: "Turn on Share with other apps in AI Status Bar on
     devbox to see its limits here."
   - Another computer that can't be read: "devbox needs a login: run hc
     machine login devbox." or "Can't reach devbox right now."
-  - A newer format: "AI Usage writes a newer format. Update this mod."
-  - A broken file: "AI Usage's file couldn't be read."
+  - A newer format: "AI Status Bar writes a newer format. Update this mod."
+  - A broken file: "AI Status Bar's file couldn't be read."
   - While another computer's reading is on its way, the section is empty.
 - **Rail**, when the sidebar is narrower than 160px:
   - No heading.
@@ -91,11 +91,11 @@ with seven limit lines fit, and more scroll. Text is 13px unless noted.
 12.5px `foreground` unless noted.
 
 - **Header**, with 22px side padding and 16px below.
-  - "AI Usage" in 15px semibold.
+  - "AI Status Bar" in 15px semibold.
   - 3px under it, in 12px `dim`: "Updated just now" or "Updated 4m ago".
-    - When the reading is stale: "Last updated 2h ago. Open AI Usage to
+    - When the reading is stale: "Last updated 2h ago. Open AI Status Bar to
       update it." in `working`.
-    - With no reading: "From the AI Usage menu bar app", or "From AI Usage"
+    - With no reading: "From the AI Status Bar menu bar app", or "From AI Status Bar"
       for another computer.
     - On another computer, its name comes first: "devbox · Updated 4m
       ago". When it can't be read, the line gives the reason, in the
@@ -123,16 +123,16 @@ with seven limit lines fit, and more scroll. Text is 13px unless noted.
     $12.40 of $50.00", "820 credits ($32.80)", "1 reset, next expires in
     6d 2h".
 - **The tool list** scrolls past 640px. While the reading is stale, every
-  tool is drawn at 60% opacity. With no tool to list, it reads "AI Usage
-  isn't tracking an installed tool. Choose them in AI Usage › Settings." in
+  tool is drawn at 60% opacity. With no tool to list, it reads "AI Status Bar
+  isn't tracking an installed tool. Choose them in AI Status Bar › Settings." in
   `muted`.
 - **No file:** 22px side padding and 12px between the parts.
   - On this computer:
-    - "AI Usage isn't sharing its readings yet."
+    - "AI Status Bar isn't sharing its readings yet."
     - Two steps in `muted`, each with its number in 10.5px `muted` on an
       18px `hover` circle. On a Mac:
-      1. "Get AI Usage 0.6 or later, the macOS menu bar app."
-      2. "In AI Usage › Settings, turn on Share with other apps."
+      1. "Get AI Status Bar 0.6 or later, the macOS menu bar app."
+      2. "In AI Status Bar › Settings, turn on Share with other apps."
 
       Under Linux:
       1. "Get the AI Usage Plasma widget 2.2 or later."
@@ -140,19 +140,19 @@ with seven limit lines fit, and more scroll. Text is 13px unless noted.
     - "Your limits show up here right after. No sign-in token leaves AI
       Usage." in `dim`.
     - Two 12px buttons, with 10px by 5px padding, a 7px radius and 85%
-      opacity on hover. "Get AI Usage" is on `solid` and opens the app's
+      opacity on hover. "Get AI Status Bar" is on `solid` and opens the app's
       or the widget's latest release. "How it works" is on `hover`.
   - On another computer:
-    - "AI Usage on devbox isn't sharing its readings yet."
-    - The steps "Get AI Usage there: the menu bar app 0.6 or later on a Mac,
+    - "AI Status Bar on devbox isn't sharing its readings yet."
+    - The steps "Get AI Status Bar there: the menu bar app 0.6 or later on a Mac,
       or the Plasma widget 2.2 or later on Linux." and "In its settings,
       turn on Share with other apps."
     - "Its limits show up here right after. No sign-in token leaves that
       computer." in `dim`.
     - One button, "How it works" on `solid`.
 - **Another computer that can't be read:** the reason, in `muted`.
-- **Newer or broken file:** the dialog reads "AI Usage writes a newer
-  format (schema 2). Update this mod to read it." or "AI Usage's file
+- **Newer or broken file:** the dialog reads "AI Status Bar writes a newer
+  format (schema 2). Update this mod to read it." or "AI Status Bar's file
   couldn't be read." followed by the reason. Either way, the "How it works"
   button follows.
 
@@ -165,9 +165,9 @@ with seven limit lines fit, and more scroll. Text is 13px unless noted.
     The section empties until that computer's reading arrives.
   - A reading that arrives after another computer was selected is dropped.
 - **On this computer:**
-  - The file is `~/Library/Application Support/AI Usage/Shared/usage.json`
+  - The file is `~/Library/Application Support/AI Status Bar/Shared/usage.json`
     on macOS and `~/.local/state/ai-usage/usage.json` elsewhere. Both are
-    schema 1, documented in AI Usage's `docs/sharing.md`.
+    schema 1, documented in AI Status Bar's `docs/sharing.md`.
   - The mod watches the file's folder, or the folder above it while the
     file is missing.
   - It rereads the file the moment the folder changes, then waits 250ms
@@ -203,7 +203,7 @@ with seven limit lines fit, and more scroll. Text is 13px unless noted.
 ## Built from
 
 - **`mods/ai-usage/mod.json`:**
-  - `"place": "none"`, title "AI Usage";
+  - `"place": "none"`, title "AI Status Bar";
   - overlay `{ "kind": "dialog", "width": 560 }`;
   - a palette entry "AI usage" that runs `mod.open {name: "ai-usage"}`,
     with the words "limits quota claude codex cursor copilot rate".
@@ -276,7 +276,7 @@ with seven limit lines fit, and more scroll. Text is 13px unless noted.
   - It runs `open` or `xdg-open` only from the dialog's buttons.
   - It doesn't use the network beyond Herdr's own connection to the
     machine.
-- **Don't fetch usage from the providers here.** AI Usage already refreshes
+- **Don't fetch usage from the providers here.** AI Status Bar already refreshes
   those sign-ins, and two apps refreshing one sign-in can invalidate it.
 
 ## Done when

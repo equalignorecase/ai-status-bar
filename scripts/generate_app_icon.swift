@@ -4,7 +4,7 @@ import Foundation
 
 let fileManager = FileManager.default
 let repository = URL(fileURLWithPath: fileManager.currentDirectoryPath)
-let iconDocument = repository.appendingPathComponent("AIUsage/AppIcon.icon")
+let iconDocument = repository.appendingPathComponent("AIStatusBar/AppIcon.icon")
 let outputDirectory = repository.appendingPathComponent("docs/images")
 let iconTool = URL(
     fileURLWithPath:

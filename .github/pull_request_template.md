@@ -8,6 +8,6 @@
 
 ## Validation
 
-- [ ] `xcodebuild test -project AIUsage.xcodeproj -scheme AIUsage -destination 'platform=macOS'`
+- [ ] `xcodebuild test -project AIStatusBar.xcodeproj -scheme AIStatusBar -destination 'platform=macOS'`
 - [ ] I checked that no credentials, tokens, or user-specific paths are included.
 - [ ] I included a screenshot for visible UI changes.
